@@ -19,7 +19,7 @@ def validate(directory=SITE):
         if not file.is_file():
             continue
         text = file.read_text(encoding='utf-8')
-        if re.search(r'\{\{[^}]+\}\}', text):
+        if re.search(r'\{\{[^}]+\}\}|\{FilamentFly\}', text):
             errors.append(f'{name}: owner placeholders not replaced')
         if name != 'index.html' and not re.search(r'@[^\s<"&]+\.[A-Za-z]{2,}', text):
             errors.append(f'{name}: no actual support email visible')

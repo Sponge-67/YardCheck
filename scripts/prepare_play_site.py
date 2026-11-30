@@ -25,7 +25,9 @@ def main():
         parser.error('Supply an actual email address without spaces or quotation marks')
     for file in (PROJECT/'site'/f for f in PAGES):
         data=file.read_text(encoding='utf-8')
-        updated=data.replace('{{OPERATOR_NAME}}',escape(name,quote=True)).replace('{{SUPPORT_EMAIL}}',escape(email,quote=True))
+        updated=(data.replace('{{{OPERATOR_NAME}}}',escape(name,quote=True))
+                     .replace('{{OPERATOR_NAME}}',escape(name,quote=True))
+                     .replace('{{SUPPORT_EMAIL}}',escape(email,quote=True)))
         file.write_text(updated,encoding='utf-8')
     print('Public site operator/contact populated. Review site/privacy.html, terms.html, and deletion process BEFORE publishing.')
     print('Run python3 scripts/check_play_site.py to verify placeholders are gone.')
